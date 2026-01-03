@@ -1,0 +1,3 @@
+Placeholder assets folder.
+- add sprites to assets/img
+- add audio to assets/audio

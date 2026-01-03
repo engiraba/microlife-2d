@@ -1,0 +1,27 @@
+name: Lighthouse Audit
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install deps
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v8
+        with:
+          urls: 'http://localhost:8088'
+          server: 'npm run serve:dist'
+          serverStartTimeout: 120
+          uploadArtifacts: true
+          config: '{"settings":{"onlyCategories":["performance","accessibility","best-practices","seo"]}}'

@@ -1,0 +1,20 @@
+{
+  "name": "microlife-2d",
+  "version": "0.1.0",
+  "description": "MicroLife 2D - prototype (Phaser 3)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "build:analyze": "vite build --mode production --report",
+    "serve:dist": "node scripts/serve-dist.js 8085"
+  },
+  "dependencies": {
+    "phaser": "^3.60.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}
